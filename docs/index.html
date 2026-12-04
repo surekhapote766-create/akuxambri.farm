@@ -5,23 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5edda">
 <title>Clover &amp; Creek</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="art.js"></script>
-<script defer src="game.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="art.js?v=2"></script>
+<script defer src="game.js?v=2"></script>
 </head>
 <body>
 <main>
-<header><div><div class="eyebrow">THE LITTLE FARM BY THE CREEK</div><h1>Clover &amp; Creek</h1></div><div class="stats"><span id="time"></span><span id="coins"></span></div></header>
-<section class="scene" aria-label="Farm map">
-<canvas id="farm" width="320" height="180" aria-label="Pixel-art farmhouse, fenced pasture, and creek"></canvas>
-<button class="map home" data-open="home">Farmhouse</button>
-<button class="map market" data-open="market">Market</button>
-<button class="map animal cow" data-open="cow">Cow</button>
-<button class="map animal goat" data-open="goat">Goat</button>
-</section>
-<nav aria-label="Farm controls"><button data-open="home">Farmhouse</button><button data-open="cow">Cow</button><button data-open="goat">Goat</button><button data-open="market">Market</button><button data-open="gallery">Art gallery</button><button id="save">Save game</button></nav>
-<p id="notice" role="status">Pet or feed your animals, collect their milk, then sell it at the market.</p>
+<header><div><div class="eyebrow">A LITTLE VALLEY TO CALL HOME</div><h1>Clover &amp; Creek</h1></div><div class="stats"><span id="time"></span><span id="weather"></span><span id="coins"></span></div></header>
+<nav id="locations" aria-label="Farm locations"></nav>
+<div class="map-scroll" tabindex="0" aria-label="Scrollable valley map">
+<section class="scene" aria-label="Valley map"><canvas id="farm" width="480" height="288" aria-label="Pixel-art valley with a farmhouse, pasture, crop fields, bakery, and woodland"></canvas></section>
+</div>
+<nav aria-label="Farm controls"><button data-open="inventory">Inventory</button><button data-open="gallery">Art gallery</button><button id="save">Save game</button></nav>
+<p id="notice" role="status">Plant seeds in the garden, raise animals, and bake cakes with ingredients from your farm.</p>
 </main>
-<dialog id="panel"><div class="panel-head"><h2 id="panel-title"></h2><button id="close" aria-label="Close">×</button></div><div id="panel-content"></div></dialog>
+<dialog id="panel" aria-labelledby="panel-title"><div class="panel-head"><h2 id="panel-title"></h2><button id="close" aria-label="Close">×</button></div><div id="panel-content"></div><p id="feedback" role="status"></p></dialog>
 </body>
 </html>
+
