@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5edda">
+<title>Clover &amp; Creek</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">THE LITTLE FARM BY THE CREEK</div><h1>Clover &amp; Creek</h1></div><div class="stats"><span id="time"></span><span id="coins"></span></div></header>
+<section class="scene" aria-label="Farm map">
+<canvas id="farm" width="320" height="180" aria-label="Pixel-art farmhouse, fenced pasture, and creek"></canvas>
+<button class="map home" data-open="home">Farmhouse</button>
+<button class="map market" data-open="market">Market</button>
+<button class="map animal cow" data-open="cow">Cow</button>
+<button class="map animal goat" data-open="goat">Goat</button>
+</section>
+<nav aria-label="Farm controls"><button data-open="home">Farmhouse</button><button data-open="cow">Cow</button><button data-open="goat">Goat</button><button data-open="market">Market</button><button data-open="gallery">Art gallery</button><button id="save">Save game</button></nav>
+<p id="notice" role="status">Pet or feed your animals, collect their milk, then sell it at the market.</p>
+</main>
+<dialog id="panel"><div class="panel-head"><h2 id="panel-title"></h2><button id="close" aria-label="Close">×</button></div><div id="panel-content"></div></dialog>
+</body>
+</html>
