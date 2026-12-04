@@ -20,7 +20,7 @@
   const accessories = ["None","Ribbon","Bell","Flower","Scarf","Star pin"];
   const locations = {
     home:["Farmhouse",77,49], herd:["Pasture",204,76], market:["Market",72,119],
-    garden:["Garden",163,177], bakery:["Bakery",245,191], adopt:["Animal shop",412,48],
+    garden:["Crop Farm",163,177], bakery:["Bakery",245,191], adopt:["Animal shop",412,48],
     woods:["Woodland",413,183]
   };
   const digAreas = [[408,208],[442,193],[435,238],[394,244],[453,174],[402,225],[429,261]];
@@ -29,7 +29,7 @@
   function initial(){
     return {elapsed:0,coins:32,earned:0,sold:0,pets:0,baked:0,harvested:0,treasure:0,nextAnimal:1,
       inventory:{Hay:5,"Carrot seeds":2,"Wheat seeds":2},animals:[blankAnimal("cow"),blankAnimal("goat")],
-      plots:Array(9).fill(null),spots:[],nextSearch:0};
+      plots:Array(9).fill(null),flowerBeds:Array(6).fill(null),spots:[],nextSearch:0};
   }
   let state=initial(), storageError=false;
   try{
@@ -49,6 +49,7 @@
       });
     }
   }catch{storageError=true;}
+  state.flowerBeds ??= Array(6).fill(null);
   let started=performance.now();
   const now=()=>state.elapsed+(performance.now()-started)/1000;
   const day=()=>1+Math.floor(now()/dayLength);
@@ -74,10 +75,12 @@
   function notify(message){
     $("#notice").textContent=message;
     $("#feedback").textContent=message;
+    $("#flower-notice").textContent=message;
   }
   function hud(){
     $("#time").textContent=`Day ${day()} · ${phase()}`;
     $("#weather").textContent=`${season()} · ${weather()}`;
+    $("#flower-coins").textContent=state.coins+" coins";
     $("#coins").textContent=`${state.coins} coins`;
   }
   function transact(message,rebuild=true){
@@ -119,8 +122,9 @@
     const focusText=content.contains(previous)&&previous.tagName==="BUTTON"?previous.textContent:null;
     content.refresh=null;
     content.replaceChildren();
-    $("#panel-title").textContent=locations[active]?.[0]||{inventory:"Inventory",gallery:"Pixel art gallery"}[active]||"";
-    if(active.startsWith("animal:"))animalPanel(state.animals.find(a=>a.id===active.slice(7)));
+    $("#panel-title").textContent=locations[active]?.[0]||{inventory:"Inventory",gallery:"Pixel art gallery","flower-shop":"Seed Shop","flower-mix":"Seed Mixing Bench","flower-sale":"Sell Flowers"}[active]||"";
+    if(active.startsWith("flower:"))flowers.bed(Number(active.slice(7)));
+    else if(active.startsWith("animal:"))animalPanel(state.animals.find(a=>a.id===active.slice(7)));
     else if(active.startsWith("plot:"))plotPanel(Number(active.slice(5)));
     else panels[active]?.();
     if(focusText){
@@ -325,7 +329,20 @@
       card(grid,label,"",thumbnail);
     }
   }
-  const panels={home,herd,adopt,market,garden,bakery,woods,inventory,gallery};
+  const flowers=window.FlowerGarden({
+    state,now,count,add,el,button,cards,card,content,open,transact,phase,season
+  });
+  const panels={home,herd,adopt,market,garden,bakery,woods,inventory,gallery,...flowers.panels};
+  function switchScreen(inFlowers){
+    $("#farm-screen").hidden=inFlowers;
+    $("#flower-screen").hidden=!inFlowers;
+    if(inFlowers){flowers.draw();$("#back-farm").focus();}
+    else $("#open-flowers").focus();
+  }
+  const flowerButton=button("Flower Garden",()=>switchScreen(true));
+  flowerButton.id="open-flowers";
+  $("#locations").append(flowerButton);
+  $("#back-farm").addEventListener("click",()=>switchScreen(false));
   const scene=$(".scene");
   function place(id,label,x,y,onClick,style=""){
     let marker=markers.get(id);
@@ -348,11 +365,11 @@
   window.addEventListener("pagehide",save);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)save();});
   setInterval(save,15000);
-  setInterval(()=>{hud();if(dialogueOpen())content.refresh?.();},400);
+  setInterval(()=>{hud();if(!$("#flower-screen").hidden)flowers.draw();if(dialogueOpen())content.refresh?.();},400);
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   let previous=0;
   function frame(stamp){
-    if(stamp-previous>=40){
+    if(!$("#farm-screen").hidden && stamp-previous>=40){
       const delta=Math.min(.12,(stamp-previous)/1000);previous=stamp;
       let herdIndex=0,petIndex=0;
       const animals=state.animals.map(a=>{
@@ -384,4 +401,6 @@
   }
   requestAnimationFrame(frame);
 })();
+
+
 
